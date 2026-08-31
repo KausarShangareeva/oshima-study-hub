@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oshima Study Hub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,500&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F7F3FA; --wash:#EEE3F5; --card:#FFFFFF;
+    --line:#EEDFDB; --line2:#E4D2D5; --tint:#FAF3F1;
+    --rose:#A85578; --rose-l:#F8E9F0; --rose-s:#C98BA6; --rose-hl:#EFC3D8;
+    --lav:#9C86BE; --lav-l:#F1ECF7; --lav-hl:#D9C7EE;
+    --sage:#4F8A6B; --sage-l:#EAF3ED; --sage-hl:#B9DCC7;
+    --berry:#B23A5B; --berry-l:#FBE8EC; --berry-hl:#F0B9C7;
+    --gold:#AE8342; --gold-l:#F5EBD8; --gold-hl:#EAD3A0;
+    --amber:#C97A3D; --amber-l:#F5E3D3; --amber-hl:#EEC392;
+    --teal:#5B8C87; --teal-l:#E3EEEC; --teal-hl:#B9D9D3;
+    --txt:#463A40; --mut:#8A757E; --mut2:#A8949C; --deep:#5C4952;
+    --btnbg:#5C4952; --btntext:#FAF3F1;
+    --shadow:0 6px 20px rgba(168,85,120,.07); --shadow-sm:0 4px 14px rgba(168,85,120,.05);
+    --disp:"Cormorant Garamond",Georgia,"Iowan Old Style",serif;
+    --ui:"Nunito",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    --paper:var(--bg); --ink:var(--txt); --line:var(--line);
+    --b2:var(--sage); --b2bg:var(--sage-l);
+    --b2p:var(--lav); --b2pbg:var(--lav-l);
+    --c1:var(--gold); --c1bg:var(--gold-l);
+  }
+  body.dark{
+    --bg:#221A28; --wash:#2C2233; --card:#2A2130;
+    --line:#3D3140; --line2:#4A3B4D; --tint:#332838;
+    --rose:#E3A0BD; --rose-l:#4A2F3B; --rose-s:#D8A8BF; --rose-hl:#6B3F52;
+    --lav:#C3AEE0; --lav-l:#3A3049; --lav-hl:#55447A;
+    --sage:#9BD1B3; --sage-l:#2A3B32; --sage-hl:#3E5F4C;
+    --berry:#E9A0B0; --berry-l:#402831; --berry-hl:#63394A;
+    --gold:#E0BD86; --gold-l:#3D3327; --gold-hl:#5C4A2F;
+    --amber:#E6B180; --amber-l:#3D2F22; --amber-hl:#5C4630;
+    --teal:#C2ABDD; --teal-l:#362C46; --teal-hl:#4F3F66;
+    --txt:#EDE4EA; --mut:#B8A8BC; --mut2:#8F7F93; --deep:#F3E9F5;
+    --btnbg:#E3A0BD; --btntext:#221A28;
+    --shadow:0 6px 20px rgba(0,0,0,.28); --shadow-sm:0 4px 14px rgba(0,0,0,.22);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{margin:0;
+    background:var(--bg);
+    background-image:radial-gradient(120% 60% at 50% -10%, var(--wash) 0%, rgba(247,234,234,0) 62%);
+    background-repeat:no-repeat; background-attachment:fixed;
+    color:var(--txt); font-family:var(--ui); font-size:16px; line-height:1.55;
+    -webkit-text-size-adjust:100%}
+  .wrap{max-width:680px;margin:0 auto;padding:18px 16px 70px}
+  h1,h2,h3{font-family:var(--disp);margin:0}
+  header{border-bottom:1.5px solid var(--line2);padding-bottom:14px;margin-bottom:16px;display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap}
+  header h1{font-weight:600;font-size:27px;line-height:1.15;color:var(--deep)}
+  header .sub{font-family:var(--ui);font-size:11px;color:var(--rose-s);letter-spacing:.05em;text-transform:uppercase;font-weight:700;margin-top:4px}
+  .lockbadge{font-family:var(--ui);font-size:12px;font-weight:700;padding:5px 12px;border-radius:20px;white-space:nowrap;flex-shrink:0}
+  .locked{background:var(--berry-l);color:var(--berry)}
+  .unlocked{background:var(--sage-l);color:var(--sage)}
+
+  nav.tabs{display:flex;gap:6px;margin-bottom:18px;border-bottom:1.5px solid var(--line2);padding-bottom:2px}
+  nav.tabs button{flex:1;font-family:var(--ui);font-weight:700;font-size:13px;padding:10px 4px;
+    background:transparent;color:var(--txt);opacity:.5;border:none;border-bottom:3px solid transparent;cursor:pointer}
+  nav.tabs button.on{opacity:1;border-bottom-color:var(--rose);color:var(--rose)}
+
+  .view{display:none}
+  .view.on{display:block}
+
+  .card{background:var(--card);border:1px solid var(--line2);border-radius:18px;padding:18px;margin-bottom:12px;box-shadow:var(--shadow)}
+  .cardgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .topiccard{background:var(--card);border:1px solid var(--line2);border-radius:16px;padding:14px;cursor:pointer;transition:border-color .15s;box-shadow:var(--shadow-sm)}
+  .topiccard:hover{border-color:var(--rose-s)}
+  .topiccard .tname{font-family:var(--disp);font-weight:600;font-size:18px;margin-bottom:6px;color:var(--deep)}
+  .topiccard .tgenre{font-family:var(--ui);font-size:11px;color:var(--rose);text-transform:uppercase;letter-spacing:.03em;font-weight:700;margin-bottom:8px}
+  .dots{display:flex;gap:5px}
+  .dot{width:9px;height:9px;border-radius:50%}
+
+  .sectiontitle{font-family:var(--ui);font-size:12px;color:var(--rose);text-transform:uppercase;letter-spacing:.05em;font-weight:700;margin:20px 0 10px}
+  .sectiontitle:first-child{margin-top:0}
+
+  .btn{font-family:var(--ui);font-weight:700;font-size:14px;padding:12px 18px;border-radius:12px;border:none;cursor:pointer}
+  .btn-primary{background:var(--btnbg);color:var(--btntext)}
+  .btn-ghost{background:transparent;border:1.5px solid var(--line2);color:var(--deep)}
+  .btn:disabled{opacity:.4;cursor:not-allowed}
+  .btn-block{width:100%;text-align:center}
+
+  .levelpill{display:inline-flex;align-items:center;gap:6px;font-family:var(--ui);font-weight:700;font-size:13px;padding:5px 12px;border-radius:20px;border:1.5px solid transparent;cursor:pointer}
+  .lvl-B2{background:var(--sage-l);color:var(--sage);border-color:var(--sage)}
+  .lvl-B2plus{background:var(--lav-l);color:var(--lav);border-color:var(--lav)}
+  .lvl-C1{background:var(--gold-l);color:var(--gold);border-color:var(--gold)}
+  .levelrow{display:flex;gap:8px;margin-bottom:14px}
+  .levelpill.off{opacity:.45}
+
+  .backbar{display:flex;align-items:center;gap:10px;margin-bottom:14px;position:sticky;top:0;background:var(--bg);padding:8px 0;z-index:5}
+  .backbar button{background:none;border:none;font-family:var(--ui);font-weight:700;font-size:14px;color:var(--rose);cursor:pointer;padding:6px 0}
+
+  .audiobar{display:flex;align-items:center;justify-content:space-between;background:var(--card);border:1px solid var(--line2);
+    border-radius:14px;padding:10px 14px;margin-bottom:12px;box-shadow:var(--shadow-sm)}
+  .audiobtn{font-family:var(--ui);font-weight:700;font-size:14px;color:var(--deep);background:var(--tint);
+    border:1.5px solid var(--line2);border-radius:20px;padding:8px 16px;cursor:pointer}
+  .audiobtn.playing{background:var(--rose);color:#fff;border-color:var(--rose)}
+  .loopToggle{display:flex;align-items:center;gap:6px;font-family:var(--ui);font-size:13px;color:var(--mut);cursor:pointer;user-select:none}
+  .loopToggle input{accent-color:var(--rose);width:16px;height:16px;cursor:pointer}
+  .themeToggleBtn{font-family:var(--ui);font-weight:700;font-size:12.5px;color:var(--deep);background:var(--card);
+    border:1.5px solid var(--line2);border-radius:20px;padding:7px 14px;cursor:pointer;box-shadow:var(--shadow-sm)}
+
+  .essaytitle{font-family:var(--disp);font-size:26px;font-weight:600;margin-bottom:6px;color:var(--deep)}
+  .focustag{display:inline-block;font-family:var(--ui);font-size:12px;background:var(--lav-l);color:var(--lav);padding:4px 12px;border-radius:12px;margin-bottom:14px}
+  .essaybody p{margin:0 0 16px 0}
+  .wcnote{font-family:var(--ui);font-size:12px;color:var(--mut2);text-align:right;margin-top:8px}
+
+  .quizbox{background:var(--card);border:1px solid var(--line2);border-radius:18px;padding:20px;box-shadow:var(--shadow)}
+  .qprogress{font-family:var(--ui);font-size:12px;color:var(--rose);font-weight:700;margin-bottom:10px;text-transform:uppercase;letter-spacing:.03em}
+  .qtext{font-family:var(--disp);font-size:20px;font-weight:600;margin-bottom:16px;line-height:1.4;color:var(--deep)}
+  .qopt{display:block;width:100%;text-align:left;background:var(--tint);border:1.5px solid var(--line2);border-radius:12px;
+    padding:12px 14px;margin-bottom:8px;font-family:var(--ui);font-size:15px;cursor:pointer;color:var(--txt)}
+  .qopt:hover{border-color:var(--rose-s)}
+  .qopt.correct{background:var(--sage-l);border-color:var(--sage);color:var(--sage);font-weight:700}
+  .qopt.wrong{background:var(--berry-l);border-color:var(--berry);color:var(--berry);font-weight:700}
+  .qopt:disabled{cursor:default}
+  .qscore{font-size:13px;color:var(--mut);margin-top:10px}
+
+  .miniquiz{margin-top:16px;padding-top:16px;border-top:1px solid var(--line2)}
+
+  .lockscreen{background:var(--card);border:1.5px dashed var(--berry);border-radius:18px;padding:26px;text-align:center;color:var(--mut)}
+  .lockscreen .emoji{font-size:34px;margin-bottom:8px}
+  .lockscreen h3{font-family:var(--disp);font-size:20px;margin-bottom:6px;color:var(--deep)}
+  .lockscreen p{font-family:var(--ui);font-size:14px;color:var(--mut);margin:0 0 14px}
+  .progressbar{background:var(--line2);border-radius:8px;height:8px;overflow:hidden;margin:10px 0}
+  .progressbar-fill{background:var(--sage);height:100%;transition:width .3s}
+
+  .chapteritem{display:flex;justify-content:space-between;align-items:center;background:var(--card);border:1px solid var(--line2);
+    border-radius:12px;padding:12px 14px;margin-bottom:8px;font-family:var(--ui);font-size:14px}
+  .chapteritem .cdate{font-size:11px;color:var(--mut2)}
+  input[type=text]{font-family:var(--ui);font-size:15px;padding:11px 14px;border:1.5px solid var(--line2);border-radius:12px;width:100%;margin-bottom:10px;background:var(--tint)}
+
+  .streakcard{display:flex;gap:14px;margin-bottom:16px}
+  .streakcard .stat{flex:1;background:var(--card);border:1px solid var(--line2);border-radius:16px;padding:14px;text-align:center;box-shadow:var(--shadow-sm)}
+  .streakcard .stat .n{font-family:var(--disp);font-size:28px;font-weight:600;color:var(--deep)}
+  .streakcard .stat .l{font-family:var(--ui);font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.03em;margin-top:2px}
+
+  /* ===== home: ring / gate / cta (matches New Level 4 trainer) ===== */
+  .ring{display:flex;align-items:center;gap:16px;background:var(--card);
+    border:1px solid var(--line2);border-radius:20px;padding:16px;margin-bottom:14px;
+    box-shadow:var(--shadow)}
+  .ring svg{flex:0 0 68px}
+  .ring .rt{font-family:var(--disp);font-size:30px;font-weight:600;line-height:1;color:var(--deep)}
+  .ring .rt span{color:var(--mut2);font-size:19px}
+  .ring .rl{font-family:var(--ui);font-size:11.5px;color:var(--mut);margin-top:4px;line-height:1.35}
+  .ring .mini{display:flex;gap:14px;margin-top:9px;font-family:var(--ui);font-size:11.5px;color:var(--mut);flex-wrap:wrap}
+  .ring .mini b{color:var(--deep)}
+
+  .gate{background:var(--card);border:1px solid var(--line2);border-radius:20px;padding:18px;margin-bottom:16px;
+    box-shadow:var(--shadow)}
+  .gate-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}
+  .gate-top .gt{font-family:var(--disp);font-size:19px;font-weight:600;color:var(--deep)}
+  .gate-top .gt b{font-family:var(--disp)}
+  .gate .gm{font-family:var(--ui);font-size:13.5px;color:var(--mut);margin-top:10px;line-height:1.55}
+
+  .cta{display:block;width:100%;background:var(--btnbg);color:var(--btntext);border:none;border-radius:18px;
+    padding:18px;text-align:center;cursor:pointer;margin-bottom:20px;font-family:var(--ui)}
+  .cta .ctamain{font-weight:800;font-size:17px}
+  .cta .ctasub{font-size:12.5px;opacity:.75;margin-top:5px}
+  .cta.done{background:var(--sage)}
+
+  .whylevel{font-family:var(--ui);font-size:12px;color:var(--txt);background:var(--gold-l);border-left:3px solid var(--gold);padding:10px 14px;border-radius:0 10px 10px 0;margin-bottom:14px}
+
+  /* ===== essay rich markup (matches PDF study sheets) ===== */
+  .essaybody .focus{display:inline-block;font-family:var(--ui);font-size:12px;background:var(--lav-l);color:var(--lav);padding:4px 12px;border-radius:12px;margin-bottom:14px}
+  .essaybody .whylevel{margin-bottom:16px}
+  .essaybody .whylevel b{display:block;color:var(--gold);font-family:var(--ui);font-size:11px;text-transform:uppercase;letter-spacing:1px;margin-bottom:5px}
+  .essaybody .whylevel ul{margin:0;padding-left:16px}
+  .essaybody p{font-family:var(--disp);font-size:19px;line-height:1.7;color:var(--txt);margin:0 0 16px 0}
+  .voc{color:var(--lav);font-weight:700}
+  .bonus{color:var(--rose);font-weight:700}
+  .fn{font-family:var(--ui);font-size:12px;color:var(--rose);font-weight:700;vertical-align:super}
+  .g-pass{background:var(--berry-hl);border-bottom:3px solid var(--berry);border-radius:3px;padding:0 2px;cursor:help}
+  .g-ppc{background:var(--gold-hl);border-bottom:3px solid var(--gold);border-radius:3px;padding:0 2px;cursor:help}
+  .g-part{background:var(--sage-hl);border-bottom:3px solid var(--sage);border-radius:3px;padding:0 2px;cursor:help}
+  .g-partp{background:var(--lav-hl);border-bottom:3px solid var(--lav);border-radius:3px;padding:0 2px;cursor:help}
+  .g-ger{background:var(--rose-hl);border-bottom:3px solid var(--rose-s);border-radius:3px;padding:0 2px;cursor:help}
+  .g-inv{background:var(--amber-hl);border-bottom:3px solid var(--amber);border-radius:3px;padding:0 2px;cursor:help}
+  .g-link{background:var(--teal-hl);border-bottom:3px solid var(--teal);border-radius:3px;padding:0 2px;cursor:help}
+  .voc,.bonus{cursor:help}
+  .essaybody .footnotes{font-family:var(--ui);font-size:12px;color:var(--rose);margin-top:14px;border-top:1px solid var(--line2);padding-top:10px;line-height:1.6}
+  .essaybody .struct-legend,.essaybody .glegend{font-family:var(--ui);font-size:11px;color:var(--mut);margin-top:12px;border-top:1px solid var(--line2);padding-top:9px}
+  .essaybody .ghead{font-weight:700;text-transform:uppercase;letter-spacing:1px;font-size:10px;color:var(--mut2);margin-bottom:6px}
+  .essaybody .gitem{display:inline-block;margin-right:12px;margin-bottom:4px}
+  .essaybody .gdot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:4px;vertical-align:middle}
+  .essaybody .refs{font-family:var(--ui);font-size:11.5px;color:var(--mut);margin-top:10px}
+  .essaybody .refs .refhead{font-weight:700;color:var(--mut2);margin-bottom:3px;text-transform:uppercase;letter-spacing:1px;font-size:10.5px}
+  .essaybody .wc{font-family:var(--ui);font-size:11px;color:var(--mut2);text-align:right;margin-top:6px}
+  .essaybody .struct-tag{display:inline-block;font-family:var(--ui);font-size:9.5px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;padding:3px 9px;border-radius:9px;margin-bottom:6px;color:#fff}
+  .essaybody .st-1{background:var(--rose)}
+  .essaybody .st-2{background:var(--sage)}
+  .essaybody .st-3{background:var(--gold)}
+  .essaybody .st-4{background:var(--lav)}
+  .essaybody .st-5{background:var(--teal)}
+  .essaybody .block{margin-bottom:14px}
+  .essaybody .email-meta{font-family:var(--ui);font-size:12px;color:var(--mut);margin-bottom:10px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>Oshima Study Hub</h1>
+      <div class="sub">Writing Academic English · progress tracker</div>
+    </div>
+    <div class="lockbadge locked" id="lockBadge">🔒 locked</div>
+  </header>
+  <div style="display:flex;justify-content:flex-end;margin:-10px 0 8px">
+    <button id="themeToggle" class="themeToggleBtn">🌙 Dark mode</button>
+  </div>
+
+  <nav class="tabs">
+    <button data-view="home" class="on">Home</button>
+    <button data-view="library">Essays · 36</button>
+    <button data-view="quiz">Quiz</button>
+    <button data-view="chapters">Chapters</button>
+  </nav>
+
+  <!-- HOME -->
+  <div class="view on" id="view-home">
+    <div class="ring">
+      <svg viewBox="0 0 68 68" width="68" height="68">
+        <circle cx="34" cy="34" r="29" fill="none" stroke="var(--line2)" stroke-width="7"/>
+        <circle id="ringProgress" cx="34" cy="34" r="29" fill="none" stroke="var(--rose-s)" stroke-width="7"
+          stroke-linecap="round" stroke-dasharray="182.2" stroke-dashoffset="182.2" transform="rotate(-90 34 34)"/>
+      </svg>
+      <div>
+        <div class="rt" id="ringText">0 <span>/ 36</span></div>
+        <div class="rl">essays studied</div>
+        <div class="mini">
+          <span>quiz answers <b id="miniAnswers">0</b></span>
+          <span>best accuracy <b id="miniAccuracy">—</b></span>
+          <span>chapters <b id="miniChapters">0</b></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="gate">
+      <div class="gate-top">
+        <span class="gt" id="gateTitle"><b>0</b> of 50 questions today</span>
+        <span class="lockbadge locked" id="gateBadge">🔒 locked</span>
+      </div>
+      <div class="progressbar"><div class="progressbar-fill" id="gateBar" style="width:0%"></div></div>
+      <div class="gm" id="gateMsg"></div>
+    </div>
+
+    <button class="cta" id="ctaBtn" onclick="switchView('quiz')">
+      <div class="ctamain" id="ctaMain">Start today's quiz →</div>
+      <div class="ctasub" id="ctaSub"></div>
+    </button>
+
+    <div class="sectiontitle">Recently learned</div>
+    <div id="homeChapterList"></div>
+  </div>
+
+  <!-- LIBRARY -->
+  <div class="view" id="view-library">
+    <div class="sectiontitle">🌪 Natural disasters — informative essays</div>
+    <div class="cardgrid" id="libDisasters"></div>
+    <div class="sectiontitle">✉️ Genres — email, blog, letter</div>
+    <div class="cardgrid" id="libGenres"></div>
+  </div>
+
+  <!-- ESSAY DETAIL (hidden container, shown via JS) -->
+  <div class="view" id="view-essay">
+    <div class="backbar"><button id="backToLib">← All essays</button></div>
+    <div class="levelrow" id="essayLevelRow"></div>
+    <div class="audiobar">
+      <button class="audiobtn" id="audioPlayBtn">▶ Read aloud</button>
+      <label class="loopToggle">
+        <input type="checkbox" id="audioLoopToggle">
+        <span>Loop</span>
+      </label>
+    </div>
+    <div class="card">
+      <div class="essaytitle" id="essayTitle"></div>
+      <div class="essaybody" id="essayBody"></div>
+    </div>
+    <div class="card miniquiz" id="miniQuizCard"></div>
+  </div>
+
+  <!-- QUIZ -->
+  <div class="view" id="view-quiz">
+    <div id="quizArea"></div>
+  </div>
+
+  <!-- CHAPTERS -->
+  <div class="view" id="view-chapters">
+    <div id="chaptersArea"></div>
+  </div>
+
+</div>
+
+<script src="essays_data.js"></script>
+<script src="quizbank.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
