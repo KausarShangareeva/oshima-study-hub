@@ -48,7 +48,7 @@
 ## 📁 Project Structure
 
 ```
-Oshima-Study-Hub/
+oshima-study-hub/
 ├── index.html         # Start page
 ├── app.html           # The study app
 ├── app.js             # App logic
@@ -63,8 +63,8 @@ Oshima-Study-Hub/
 **1. Clone the repository**
 
 ```bash
-git clone https://github.com/KausarShangareeva/Oshima-Study-Hub.git
-cd Oshima-Study-Hub
+git clone https://github.com/KausarShangareeva/oshima-study-hub.git
+cd oshima-study-hub
 ```
 
 **2. Open it**
